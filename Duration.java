@@ -1,0 +1,58 @@
+public class Duration {
+    private int hours;
+    private int minutes;
+    private int seconds;
+
+    public Duration(int hours, int minutes, int seconds) {
+        setFromSeconds(hours * 3600 + minutes * 60 + seconds);
+    }
+
+    public Duration(int totalSeconds) {
+        setFromSeconds(totalSeconds);
+    }
+
+    private void setFromSeconds(int total) {
+        hours = total / 3600;
+        minutes = (total % 3600) / 60;
+        seconds = total % 60;
+    }
+
+    private static String twoDigits(int n) {
+        if (n < 10) {
+            return "0" + n;
+        }
+        return "" + n;
+    }
+
+    public int getHours() {
+        return hours;
+    }
+
+    public int getMinutes() {
+        return minutes;
+    }
+
+    public int getSeconds() {
+        return seconds;
+    }
+
+    public int getTotalSeconds() {
+        return hours * 3600 + minutes * 60 + seconds;
+    }
+
+    public Duration add(Duration other) {
+        return new Duration(getTotalSeconds() + other.getTotalSeconds());
+    }
+
+    public void increment(int secs) {
+        setFromSeconds(getTotalSeconds() + secs);
+    }
+
+    public boolean equals(Duration other) {
+        return getTotalSeconds() == other.getTotalSeconds();
+    }
+
+    public String toString() {
+        return hours + ":" + twoDigits(minutes) + ":" + twoDigits(seconds);
+    }
+}
